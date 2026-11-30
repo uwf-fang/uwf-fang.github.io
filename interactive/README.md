@@ -8,7 +8,7 @@ Navigation and bundled assets use **relative paths**, requiring no server-side b
 
 ## Interface consistency
 
-See [the interface review and control guide](UI-GUIDE.md) for button roles, playback behavior, accessibility rules, per-lab findings, and verification scope. Shared control styling and state presentation live in `lab-ui.css` and `lab-ui.js`.
+See [the interface and control guide](UI-GUIDE.md) for button roles, playback behavior, and accessibility rules. Shared control styling and state presentation live in `lab-ui.css` and `lab-ui.js`.
 
 ## Browsing the lab
 
@@ -21,7 +21,7 @@ The earlier five additions live in this folder: `hash-table-lab.html`, `binary-h
 ## Directory Structure
 
 ```
-interactive/
+algorithm-visualizations/
 ├── index.html                 <- Master Interactive Hub (entry point)
 ├── hash-table-lab.html        <- Hashing, collision resolution & load factor
 ├── binary-heap-visualizer.html <- Priority queue operations, tree & array
@@ -54,13 +54,13 @@ interactive/
 
 ## Sphinx Integration Guide
 
-You can easily integrate this entire `interactive/` folder into your Sphinx documentation website using one of the following methods:
+You can easily integrate this bundle into your Sphinx documentation website using one of the following methods:
 
 ### Method 1: Drop into Sphinx `_static/` Directory (Recommended)
 
-1. Copy the entire `interactive/` folder into your Sphinx project's static folder:
+1. From the lab repository root, copy the bundle into the Sphinx project's `_static/interactive/` folder:
    ```bash
-   cp -r interactive/ /path/to/sphinx-project/_static/
+   rsync -a --exclude='.git' --exclude='.DS_Store' ./ /path/to/sphinx-project/_static/interactive/
    ```
 
 2. In your Sphinx `conf.py`, ensure the static path is configured:
@@ -125,8 +125,6 @@ The six active additions use the supplied white-background style, local shared c
 
 The algorithm controllers are inline in their HTML pages; `explorer.js` handles recorded-state playback and SVG presentation. They use no external JavaScript libraries and work as static files or through the same static server as the existing bundle. B-tree work is deferred.
 
-The initial six-lab addition received source review. The November 10 expansion adds algorithm regression tests and browser interaction checks; see the current verification record in `UI-GUIDE.md`.
-
 ## November 2026 teaching expansion
 
 The hub now contains **25 labs** with keyword, topic, course, and chapter filters. All labs include a learning objective, a conceptual question with feedback, an optional challenge, a compact teaching view, and input-settings links. Randomly generated states are not included in settings links. DSA lessons focus on ADTs, data structures, and algorithms; C++ memory, pointer, and ownership lessons are outside scope.
@@ -162,7 +160,7 @@ python3 scripts/sync_catalog.py
 
 `catalog.json` owns titles, course/chapter mappings, objectives, questions, explanations, and challenges. The sync script refreshes the static hub/navigation and `lab-catalog.js`; users can still browse all links without JavaScript. `lesson-algorithms.js` contains deterministic models, `lesson-pages.js` renders the new lessons, and `legacy-lessons.js` extends existing diagrams. Keep the entire bundle together.
 
-Follow-up topics remain deferred: radix sort, MST, topological ordering, B-trees, Bellman–Ford/Floyd–Warshall, combinatorics, randomized trials, genetic algorithms, and dedicated LL(1)/LR parser traces. The old pointer-workbench draft remains withdrawn.
+Follow-up topics remain deferred: radix sort, MST, topological ordering, B-trees, Bellman–Ford/Floyd–Warshall, combinatorics, randomized trials, genetic algorithms, and dedicated LL(1)/LR parser traces.
 
 ### Playback without scrolling back to setup
 
@@ -176,7 +174,6 @@ Inputs sit with the action that consumes them. **Apply** uses edited values;
 the applied data. Selecting an example alone does not replace the current run.
 Live plot controls state when their changes take effect immediately.
 
-The collection-wide audit covers all 25 labs. The shared lesson forms show
+The shared lesson forms show
 unapplied edits and pause playback until **Apply inputs** or **Discard edits**.
-Discard keeps the applied data and current step. See the current audit
-and verification scope in [the interface guide](UI-GUIDE.md).
+Discard keeps the applied data and current step.
